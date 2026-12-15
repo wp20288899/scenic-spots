@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>迪拜 100 个平价打卡点 · 顺路片区漫游手册</title>
+<meta name="claude:search" content="一份迪拜平价旅行打卡手册，把 100 个打卡点按地理位置整理为 18 条顺路片区，另附 16 个独立点位。可按类别筛选、搜索地名或编号，点击手绘教程图（含独立点位的文化与运动漫游图）放大浏览。暖色沙漠日落风格的旅行攻略页，类似杂志式城市漫游指南。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#f4ead8; --sand2:#ecdcc0; --paper:#fbf6ec; --ink:#2b2118; --ink2:#5e4c3a; --muted:#8a7660;
+  --sun:#e8743b; --sun2:#f2a65a; --sea:#1f7a8c; --gold:#c9963a; --rose:#c8553d;
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --display:"Playfair Display","Noto Serif SC",serif;
+  --hand:"Caveat","Kaiti SC","STKaiti",cursive;
+  --sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7;overflow-x:hidden;
+  background-image:radial-gradient(rgba(120,90,50,.06) 1px,transparent 1px);background-size:4px 4px}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100vh;overflow:hidden;
+  background:linear-gradient(180deg,#f9d9a8 0%,#f6c28b 38%,#f0a46c 62%,#e88a5a 78%,#d9744b 100%);
+  display:flex;flex-direction:column;justify-content:center;padding:8vh 6vw 22vh}
+.sun{position:absolute;right:12vw;top:16vh;width:min(34vw,380px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%,#fff3d6,#ffd07a 45%,#f39a4a 100%);
+  box-shadow:0 0 120px 40px rgba(255,200,120,.45);animation:rise 2.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.hero .bigword{position:absolute;left:-1vw;bottom:14vh;font-family:var(--display);font-weight:900;
+  font-size:clamp(120px,24vw,360px);line-height:.8;letter-spacing:-.02em;color:transparent;
+  -webkit-text-stroke:2px rgba(90,40,20,.28);white-space:nowrap;pointer-events:none;user-select:none}
+.hero-inner{position:relative;z-index:3;max-width:780px}
+.kicker{font-family:var(--hand);font-size:clamp(22px,2.6vw,32px);color:#7a2f12;transform:rotate(-3deg);display:inline-block}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(44px,7.4vw,104px);line-height:1.05;color:#3a1a0c;margin:.15em 0 .3em;letter-spacing:.02em}
+.hero h1 em{font-style:normal;font-family:var(--display);color:#fff7e8;-webkit-text-stroke:2px #3a1a0c;padding:0 .08em}
+.hero p.lede{font-family:var(--serif);font-size:clamp(16px,1.6vw,20px);color:#4a2412;max-width:34em}
+.stats{display:flex;gap:clamp(20px,4vw,56px);margin-top:36px;flex-wrap:wrap}
+.stat b{display:block;font-family:var(--display);font-size:clamp(40px,5vw,64px);line-height:1;color:#3a1a0c}
+.stat span{font-size:13px;letter-spacing:.2em;color:#6b3418}
+.dunes{position:absolute;left:0;right:0;bottom:-1px;z-index:2;width:100%;height:30vh}
+.scroll-cue{position:absolute;left:50%;bottom:4vh;z-index:4;transform:translateX(-50%);font-family:var(--hand);font-size:22px;color:var(--ink2);text-align:center;text-decoration:none}
+.scroll-cue::after{content:"";display:block;width:1px;height:40px;background:var(--ink2);margin:6px auto 0;animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- INDEX / FILTER ---------- */
+.bar{position:sticky;top:0;z-index:50;background:rgba(251,246,236,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(94,76,58,.15)}
+.bar-in{max-width:1240px;margin:0 auto;padding:12px 5vw;display:flex;gap:10px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.bar-in::-webkit-scrollbar{display:none}
+.bar .lbl{font-family:var(--hand);font-size:22px;color:var(--sun);margin-right:6px;white-space:nowrap}
+.chip{border:1px solid rgba(94,76,58,.3);background:transparent;border-radius:99px;padding:6px 14px;font:inherit;font-size:14px;color:var(--ink2);cursor:pointer;white-space:nowrap;transition:.25s}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.search{margin-left:auto;flex:0 0 auto;border:none;border-bottom:1px solid rgba(94,76,58,.4);background:transparent;font:inherit;font-size:14px;padding:6px 2px;width:150px;outline:none;color:var(--ink)}
+.search:focus{border-color:var(--sun)}
+
+.intro{max-width:1240px;margin:0 auto;padding:110px 5vw 40px;display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;align-items:end}
+.intro h2{font-family:var(--serif);font-size:clamp(34px,4.4vw,58px);line-height:1.15;font-weight:900}
+.intro h2 small{display:block;font-family:var(--hand);font-weight:500;font-size:.55em;color:var(--sun);margin-bottom:8px}
+.intro p{color:var(--ink2);font-family:var(--serif);font-size:17px}
+.mini-index{max-width:1240px;margin:0 auto;padding:0 5vw 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 28px}
+.mini-index a{display:flex;gap:12px;align-items:baseline;text-decoration:none;padding:10px 0;border-bottom:1px dashed rgba(94,76,58,.25);transition:.2s}
+.mini-index a:hover{color:var(--sun);padding-left:6px}
+.mini-index a b{font-family:var(--display);font-size:20px;min-width:30px;color:var(--muted)}
+.mini-index a span{font-family:var(--serif);font-weight:700;font-size:15px}
+
+/* ---------- ZONES ---------- */
+.zones{max-width:1240px;margin:0 auto;padding:40px 5vw 60px}
+.zone{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:5vw;align-items:center;padding:90px 0;border-top:1px solid rgba(94,76,58,.14);
+  opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.zone.in{opacity:1;transform:none}
+.zone.hide{display:none}
+.zone:nth-child(even) .z-text{order:2}
+.zone .num{position:absolute;top:30px;font-family:var(--display);font-weight:900;font-size:clamp(120px,16vw,220px);line-height:1;color:var(--c);opacity:.13;pointer-events:none;letter-spacing:-.04em}
+.zone:nth-child(odd) .num{right:-1vw}
+.zone:nth-child(even) .num{left:-1vw}
+.z-text{position:relative;z-index:2}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.24em;color:var(--c);font-weight:600}
+.tag::before{content:"";width:28px;height:2px;background:var(--c)}
+.zone h3{font-family:var(--serif);font-weight:900;font-size:clamp(30px,3.6vw,48px);line-height:1.15;margin:14px 0 4px}
+.zone .sub{font-family:var(--display);font-style:italic;font-size:19px;color:var(--muted)}
+.spots{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:26px 0}
+.spots li{background:#fff;border:1px solid rgba(94,76,58,.16);border-radius:10px;padding:7px 12px 7px 8px;font-size:14.5px;display:flex;gap:8px;align-items:center;box-shadow:0 1px 0 rgba(94,76,58,.06);transition:.2s}
+.spots li:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:0 6px 14px rgba(94,76,58,.12);border-color:var(--c)}
+.spots li code{font-family:var(--display);font-weight:700;font-size:12px;background:var(--c);color:#fff;border-radius:6px;padding:1px 6px}
+.spots li.hit{outline:2px solid var(--sun);outline-offset:2px}
+.route{position:relative;font-family:var(--serif);font-size:16px;color:var(--ink2);padding:18px 20px 18px 54px;background:var(--sand);border-radius:4px 18px 18px 18px}
+.route::before{content:"顺路";position:absolute;left:14px;top:18px;writing-mode:vertical-rl;font-size:12px;letter-spacing:.3em;color:var(--c);font-weight:700}
+.count{margin-top:16px;font-family:var(--hand);font-size:22px;color:var(--c)}
+
+.z-img{position:relative;z-index:1;cursor:zoom-in;justify-self:center;width:min(100%,460px)}
+.z-img .card{background:#fff;padding:12px 12px 46px;box-shadow:0 22px 50px -18px rgba(60,35,15,.35),0 2px 6px rgba(60,35,15,.08);transform:rotate(var(--r));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.z-img:hover .card{transform:rotate(0) scale(1.02)}
+.z-img img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;background:var(--sand2)}
+.z-img .cap{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:var(--hand);font-size:22px;color:var(--ink2)}
+.z-img .tape{position:absolute;top:-14px;left:50%;width:110px;height:30px;transform:translateX(-50%) rotate(calc(var(--r) * -1.5));background:rgba(242,166,90,.55);mix-blend-mode:multiply;z-index:3}
+.z-img .zoom{position:absolute;right:22px;bottom:58px;background:rgba(43,33,24,.78);color:#fff;font-size:12px;padding:4px 10px;border-radius:99px;opacity:0;transition:.3s}
+.z-img:hover .zoom{opacity:1}
+
+/* ---------- EXTRAS ---------- */
+.extras{background:var(--ink);color:var(--paper);padding:110px 0 120px;position:relative;overflow:hidden}
+.extras::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 10%,rgba(232,116,59,.25),transparent 40%),radial-gradient(circle at 10% 90%,rgba(31,122,140,.25),transparent 45%)}
+.ex-in{position:relative;max-width:1240px;margin:0 auto;padding:0 5vw}
+.ex-head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:56px}
+.ex-head h2{font-family:var(--serif);font-weight:900;font-size:clamp(36px,5vw,66px);line-height:1.1}
+.ex-head h2 small{display:block;font-family:var(--hand);font-weight:500;font-size:.5em;color:var(--sun2)}
+.ex-head p{max-width:26em;color:#cdbfa8;font-family:var(--serif)}
+.ex-top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:5vw;align-items:center;margin-bottom:72px}
+.ex-top .ex-head{margin-bottom:0;flex-direction:column;align-items:flex-start;gap:22px}
+.ex-top .z-img{--r:2.4deg}
+.ex-top .z-img .card{box-shadow:0 26px 60px -16px rgba(0,0,0,.6)}
+.ex-top .hint{font-family:var(--hand);font-size:23px;color:var(--sun2);line-height:1.3}
+.ex-grid{columns:3 300px;column-gap:22px}
+.ex{break-inside:avoid;margin-bottom:22px;border:1px solid rgba(251,246,236,.16);border-radius:18px;padding:22px 22px 20px;position:relative;transition:.3s;background:rgba(255,255,255,.02)}
+.ex:hover{background:rgba(255,255,255,.06);border-color:var(--sun2);transform:translateY(-3px)}
+.ex .n{font-family:var(--display);font-weight:900;font-size:44px;line-height:1;color:var(--sun2);opacity:.9}
+.ex h4{font-family:var(--serif);font-size:19px;margin:10px 0 2px;font-weight:700}
+.ex .en{font-family:var(--display);font-style:italic;color:#a8987f;font-size:14px}
+.ex .where{margin-top:14px;font-size:13.5px;color:#d9cbb2;display:flex;gap:8px}
+.ex .where::before{content:"◉";color:var(--sea);filter:brightness(1.6)}
+.ex .note{margin-top:8px;font-family:var(--hand);font-size:21px;color:#f6dfb8;line-height:1.3}
+.ex:nth-child(3n+2){border-radius:18px 60px 18px 18px}
+.ex:nth-child(4n){border-radius:60px 18px 18px 18px}
+.ex.hide{display:none}
+
+footer{padding:70px 5vw;text-align:center;font-family:var(--serif);color:var(--muted);font-size:14px}
+footer .sig{font-family:var(--hand);font-size:30px;color:var(--sun);display:block;margin-bottom:8px}
+
+/* ---------- LIGHTBOX ---------- */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(25,18,12,.92);display:none;align-items:center;justify-content:center;padding:4vh 4vw}
+.lb.open{display:flex;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.lb img{max-height:88vh;max-width:min(92vw,900px);border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb .x,.lb .nav{position:absolute;background:rgba(255,255,255,.1);color:#fff;border:none;width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer;transition:.2s}
+.lb .x:hover,.lb .nav:hover{background:var(--sun)}
+.lb .x{top:20px;right:20px}
+.lb .prev{left:20px;top:50%;transform:translateY(-50%)}
+.lb .next{right:20px;top:50%;transform:translateY(-50%)}
+.lb .t{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#f3e6cf;font-family:var(--serif)}
+.empty{text-align:center;padding:60px 0;font-family:var(--hand);font-size:28px;color:var(--muted);display:none}
+
+@media (max-width:860px){
+  .intro{grid-template-columns:1fr;gap:20px;padding-top:80px}
+  .zone{grid-template-columns:1fr;gap:40px;padding:70px 0}
+  .zone:nth-child(even) .z-text{order:0}
+  .zone .num{top:20px}
+  .ex-top{grid-template-columns:1fr;gap:44px}
+  .sun{right:-10vw;top:10vh;width:60vw}
+  .search{width:110px}
+  .mini-index{grid-template-columns:1fr 1fr;gap:0 16px}
+  .mini-index a span{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.zone{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="sun"></div>
+  <div class="bigword">DUBAI</div>
+  <div class="hero-inner">
+    <span class="kicker">a budget wanderer's notebook ✦</span>
+    <h1>迪拜 <em>100</em> 个<br>平价打卡点</h1>
+    <p class="lede">不必住帆船酒店，也能拥有一整个迪拜。我们把散落全城的打卡点按地理位置拆成 18 条顺路片区——一条线走完一片，地铁、木船、步行，钱包轻松，脚步也轻松。</p>
+    <div class="stats">
+      <div class="stat"><b>18</b><span>顺路片区</span></div>
+      <div class="stat"><b id="spotCount">—</b><span>打卡点位</span></div>
+      <div class="stat"><b>16</b><span>独立彩蛋</span></div>
+      <div class="stat"><b>1<small style="font-size:.4em"> AED</small></b><span>一趟渡河木船</span></div>
+    </div>
+  </div>
+  <svg class="dunes" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 170 C 220 90 380 120 560 160 S 900 80 1120 130 S 1360 150 1440 110 V300 H0Z" fill="#e7b07a" opacity=".75"/>
+    <path d="M0 210 C 180 160 360 190 600 220 S 960 150 1200 190 S 1380 200 1440 180 V300 H0Z" fill="#efcf9f"/>
+    <path d="M0 250 C 260 220 520 260 760 250 S 1180 220 1440 240 V300 H0Z" fill="#fbf6ec"/>
+  </svg>
+  <a class="scroll-cue" href="#start">往下走</a>
+</header>
+
+<nav class="bar" id="start">
+  <div class="bar-in" id="filters">
+    <span class="lbl">今天想去——</span>
+  </div>
+</nav>
+
+<section class="intro">
+  <h2><small>chapter one</small>18 条顺路片区，<br>一天一片慢慢逛</h2>
+  <p>每个片区内的点位彼此步行或几分钟车程可达。左边是要打卡的清单与顺路逻辑，右边是手绘教程图——点击可放大查看完整路线与时间表。</p>
+</section>
+<div class="mini-index" id="miniIndex"></div>
+
+<main class="zones" id="zones"></main>
+<div class="empty" id="empty">这里没有找到匹配的地方，换个关键词试试？</div>
+
+<section class="extras" id="extras">
+  <div class="ex-in">
+    <div class="ex-top">
+    <div class="ex-head">
+      <h2><small>chapter two · loose gems</small>散落全城的<br>独立与连锁点位</h2>
+      <p>这些地方不在任何片区的顺路线上，但值得专程拐个弯：小众海滩、清真寺、公路休息站，还有一杯全城都喝得到的印式奶茶。</p>
+      <div class="hint">→ 文化地标、市集休闲、国民饮品、运动体验，<br>右边这张手绘图把它们串在了一起</div>
+    </div>
+    <figure class="z-img" id="exImg">
+      <div class="card"><div class="tape"></div><img loading="lazy" src="img/extras.jpg" alt="迪拜文化与休闲体验漫游指南 教程图"><span class="cap">Culture · Leisure · Sports</span></div>
+      <span class="zoom">点击放大 ⤢</span>
+    </figure>
+    </div>
+    <div class="ex-grid" id="exGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <span class="sig">Yalla, let's go!</span>
+  迪拜 100 个平价打卡点 · 按片区合并表 &nbsp;|&nbsp; 编号沿用原清单，开放时间与价格出发前请再次确认
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <button class="x" aria-label="关闭">✕</button>
+  <button class="nav prev" aria-label="上一张">‹</button>
+  <img alt="">
+  <button class="nav next" aria-label="下一张">›</button>
+  <div class="t"></div>
+</div>
+
+<script>
+const DATA = {"zones": [{"i": 1, "t": "迪拜河老城区", "s": "西岸 Bur Dubai", "spots": [["031", "阿法迪历史街区"], ["032", "阿塞夫老街"], ["035", "纺织市场"], ["037", "辛达加博物馆"], ["039", "谢赫穆罕默德文化中心"], ["040", "咖啡博物馆"], ["071", "阿拉伯茶馆"], ["084", "赛义德故居"], ["085", "幻觉博物馆"], ["091", "阿拉伯木船渡河"]], "route": "全部集中在阿法迪与阿塞夫沿岸历史街区，步行串联即可；坐木船（1 迪拉姆）几分钟可直达对岸。"}, {"i": 2, "t": "迪拜河老城区", "s": "东岸 Deira", "spots": [["033", "黄金市场"], ["034", "香料市场"], ["064", "迪拉海滨市场"], ["073", "Ustad烤肉"]], "route": "黄金市场与香料市场紧挨着，往北步行即达海滨市场，伊朗烤肉店也在老城附近。"}, {"i": 3, "t": "迪拜市中心", "s": "Downtown Dubai", "spots": [["016", "哈利法塔公园"], ["043", "Foundry艺术空间"], ["056", "哈利法湖区"], ["097", "迪拜Mall滑冰场"]], "route": "哈利法塔、喷泉湖区与 Dubai Mall 属于同一个核心建筑群，Foundry 在相邻的谢赫穆罕默德大道上。"}, {"i": 4, "t": "金融中心", "s": "DIFC 区域", "spots": [["046", "歌剧画廊"], ["047", "泰巴里艺术空间"], ["057", "DIFC Gate Village"]], "route": "两家画廊均位于 DIFC 金融中心 Gate Village 街区内，离未来博物馆仅一站地铁。"}, {"i": 5, "t": "未来博物馆与周边老街区", "s": "", "spots": [["065", "卡拉马街区"], ["072", "Ravi餐厅"], ["077", "Karachi Darbar卡拉奇餐厅"], ["090", "未来博物馆外部"]], "route": "未来博物馆位于贸易中心一带，旁边的 Satwa 和 Karama 是老牌平民美食聚集区。"}, {"i": 6, "t": "阿尔瑟卡尔艺术区", "s": "Alserkal Avenue", "spots": [["041", "阿瑟卡艺术区"], ["044", "A4空间"], ["048", "伊沙拉艺术基金会"], ["049", "JamJar画廊"], ["088", "艺术庭院（The Courtyard）"]], "route": "前四个全在 Alserkal Avenue 园区内部；The Courtyard 就在隔壁街角，步行 3 分钟即达。"}, {"i": 7, "t": "迪拜码头与蓝水岛", "s": "Marina & JBR", "spots": [["002", "JBR海滩"], ["005", "棕榈西海滩"], ["009", "海滩商业区"], ["051", "迪拜码头步道"], ["052", "蓝水岛"], ["058", "JLT湖区步道"], ["092", "迪拜渡轮"], ["100", "迪拜码头跑步环线"]], "route": "码头环线、JBR 海滩与商业区零距离相连，过天桥即达蓝水岛；隔条主路就是 JLT 湖区；棕榈西海滩在附近海岸线。"}, {"i": 8, "t": "帆船酒店周边海滩与朱美拉古城", "s": "", "spots": [["003", "日落海滩"], ["004", "朱美拉公园海滩"], ["045", "数字艺术剧场"], ["063", "朱美拉古堡市集"]], "route": "两大海滩紧挨着，是拍帆船酒店的最佳机位；旁边的朱美拉古堡市集内部就是数字艺术剧场。"}, {"i": 9, "t": "乌姆苏奎因与朱美拉沿岸", "s": "美食+海滩", "spots": [["001", "风筝海滩"], ["007", "朱美拉开放海滩"], ["019", "阿尔卡赞公园"], ["074", "Bu Qtair海鲜"], ["078", "Al Mallah迈拉赫"], ["096", "XPark儿童自然乐园"]], "route": "沿朱美拉海滨路一线排开，海滩逛完步行或开车几分钟就能吃到网红海鲜和黎巴嫩小吃。"}, {"i": 10, "t": "城市步行街与萨法公园", "s": "City Walk & Al Safa", "spots": [["012", "萨法公园"], ["053", "城市步行街"], ["055", "迪拜运河"], ["066", "Boxpark盒子街区"], ["087", "阿萨法艺术设计图书馆"], ["089", "绿色星球"]], "route": "绿色星球就在 City Walk 内部；往南紧邻 Boxpark、萨法公园、图书馆及迪拜运河步道。"}, {"i": 11, "t": "扎贝尔公园与溪谷公园", "s": "Zabeel & Creek", "spots": [["011", "扎贝尔公园"], ["013", "溪谷公园"], ["082", "迪拜相框"], ["083", "儿童之城"], ["086", "3D世界"]], "route": "迪拜相框就在扎贝尔公园内；跨过桥对面就是溪谷公园，儿童之城在溪谷公园内，3D世界在附近。"}, {"i": 12, "t": "迪拜山庄", "s": "Dubai Hills", "spots": [["018", "迪拜山公园"], ["061", "Ripe市集（周末常驻点）"]], "route": "Ripe 市集在秋冬季（10-4月）的周末固定在迪拜山公园与警察学院公园举办。"}, {"i": 13, "t": "迪拜溪港", "s": "Dubai Creek Harbour", "spots": [["054", "观景平台（The Viewing Point）"], ["059", "溪港海滨步道"], ["081", "穆罕默德·本·拉希德图书馆"]], "route": "观景平台就在溪港海滨步道上，看日落绝佳；对岸（过桥即达）就是造型像书本的拉希德图书馆。"}, {"i": 14, "t": "世博城与迪拜设计区", "s": "D3 / Expo", "spots": [["050", "世博城公共艺术"], ["075", "Project Chaiwala"], ["079", "Logma洛格玛"], ["080", "One Life Kitchen & Cafe"]], "route": "后三家热门餐厅/茶饮店均在迪拜设计区（D3）有分店，可一站式打卡（世博城位于南端地铁终点）。"}, {"i": 15, "t": "古德拉沙漠区", "s": "Al Qudra", "spots": [["021", "古德拉湖"], ["022", "爱心湖"], ["023", "马尔穆姆沙漠"], ["027", "古德拉最后出口"], ["094", "古德拉骑行道"]], "route": "全部位于同一片沙漠保护区与公路沿线，自驾或骑行可一次性全部打卡。"}, {"i": 16, "t": "穆什里夫与米尔迪夫", "s": "Mushrif & Mirdif", "spots": [["014", "古兰经公园"], ["015", "穆什里夫公园"], ["029", "穆什里夫自然区"], ["067", "卡瓦尼杰步行街"], ["069", "米尔迪夫城市中心户外区"]], "route": "均位于迪拜东北部 Mirdif 与 Al Khawaneej 片区，车程均在 5–10 分钟内。"}, {"i": 17, "t": "玛姆扎尔半岛", "s": "Al Mamzar", "spots": [["006", "妈妈扎尔海滩"], ["020", "妈妈扎尔海滩公园"]], "route": "同属一个海滨公园内部的海滩区与草坪野餐区。"}, {"i": 18, "t": "哈塔山区飞地", "s": "Hatta", "spots": [["024", "哈塔水坝"], ["025", "哈塔山顶公园"], ["026", "哈塔地标"], ["095", "哈塔皮划艇"]], "route": "均在迪拜飞地哈塔小镇，皮划艇就在哈塔水坝湖面上，开车几分钟内全覆盖。"}], "ext": [{"n": "008", "t": "黑宫海滩 (Black Palace Beach)", "a": "Al Sufouh 区域（棕榈岛与帆船酒店之间）", "d": "小众免费海滩，适合拍照"}, {"n": "010", "t": "迪拜群岛海滩 (Dubai Islands Beach)", "a": "Deira 北部新开发群岛", "d": "新海滩人少，视野开阔"}, {"n": "017", "t": "巴沙池塘公园 (Al Barsha Pond Park)", "a": "Al Barsha 社区", "d": "适合晚间散步、慢跑"}, {"n": "028", "t": "迪拜沙漠小径 (Dubai Desert Tracks)", "a": "郊区沙漠带", "d": "适合感受沙漠开阔感"}, {"n": "030", "t": "杰贝阿里海滩保护区 (Jebel Ali Beach Reserve)", "a": "迪拜最南端海岸", "d": "原生态海滩与自然保护区"}, {"n": "036", "t": "联合博物馆 (Etihad Museum)", "a": "Jumeirah 1 靠近拉希德港", "d": "了解阿联酋建国历史"}, {"n": "038", "t": "朱美拉清真寺 (Jumeirah Mosque)", "a": "Jumeirah 1", "d": "经典白石清真寺，可预约导览"}, {"n": "042", "t": "贾米尔艺术中心 (Jameel Arts Centre)", "a": "Jaddaf Waterfront 河畔", "d": "免费当代艺术馆与雕塑公园"}, {"n": "060", "t": "棕榈木栈道 (Palm Boardwalk)", "a": "朱美拉棕榈岛外环新月形防波堤", "d": "适合看海散步"}, {"n": "062", "t": "环球村 (Global Village)", "a": "E311 公路沿线", "d": "季节性大型多国文化主题市集"}, {"n": "068", "t": "Last Exit DXB Bound", "a": "谢赫扎耶德路往阿布扎比方向边境处", "d": "复古美式公路主题休息站"}, {"n": "070", "t": "Times Square市集活动", "a": "谢赫扎耶德路 Times Square Center", "d": "室内中庭周末小众市集"}, {"n": "076", "t": "Filli Cafe菲利", "a": "全城多家分店（如 Kite Beach、Marina、老城等）", "d": "迪拜国民印式奶茶店，可随行程顺路打卡"}, {"n": "093", "t": "纳德谢巴骑行公园 (Nad Al Sheba Cycle Park)", "a": "Nad Al Sheba 区域", "d": "专业封闭式骑行赛道"}, {"n": "098", "t": "Matcha Club板式网球", "a": "Al Quoz 工业区（离 Alserkal 艺术区不远）", "d": "网红波西米亚风板式网球俱乐部"}, {"n": "099", "t": "Topgolf迪拜", "a": "Emirates Golf Club（靠近 Marina）", "d": "科技娱乐高尔夫练习场，适合聚会"}]};
+
+const CATS = {
+  old:  {name:"老城人文", c:"#b5562b"},
+  sea:  {name:"海滨日落", c:"#1f7a8c"},
+  art:  {name:"艺术设计", c:"#7b4b94"},
+  city: {name:"城市地标", c:"#c9963a"},
+  green:{name:"公园绿野", c:"#4f7d3a"},
+  food: {name:"街头美食", c:"#c8553d"},
+  wild: {name:"沙漠山野", c:"#a0662d"},
+};
+const ZCAT = {1:"old",2:"old",3:"city",4:"art",5:"food",6:"art",7:"sea",8:"sea",9:"food",10:"city",11:"green",12:"green",13:"city",14:"food",15:"wild",16:"green",17:"sea",18:"wild"};
+const TILT = [-3,2.5,-1.8,3.2,-2.6,1.6,-3.4,2.2,-1.2,2.8,-2.2,1.4,-2.9,3,-1.6,2.4,-2.4,1.9];
+const pad = n => String(n).padStart(2,"0");
+const esc = s => s.replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+
+// counts
+const total = DATA.zones.reduce((a,z)=>a+z.spots.length,0) + DATA.ext.length;
+document.getElementById("spotCount").textContent = total;
+
+// filters
+const filters = document.getElementById("filters");
+const mk = (key,label,color) => {
+  const b = document.createElement("button");
+  b.className = "chip" + (key==="all"?" on":"");
+  b.dataset.k = key;
+  b.innerHTML = (color?`<i style="background:${color}"></i>`:"") + label;
+  filters.appendChild(b);
+};
+mk("all","全部");
+Object.entries(CATS).forEach(([k,v])=>mk(k,v.name,v.c));
+mk("ext","独立彩蛋","#e8743b");
+const search = document.createElement("input");
+search.className="search"; search.placeholder="搜地名 / 编号…"; search.type="search";
+filters.appendChild(search);
+
+// mini index
+document.getElementById("miniIndex").innerHTML = DATA.zones.map(z =>
+  `<a href="#z${z.i}"><b>${pad(z.i)}</b><span>${esc(z.t)}</span></a>`).join("");
+
+// zones
+const zonesEl = document.getElementById("zones");
+zonesEl.innerHTML = DATA.zones.map((z,idx) => {
+  const cat = CATS[ZCAT[z.i]];
+  return `<article class="zone" id="z${z.i}" data-cat="${ZCAT[z.i]}" style="--c:${cat.c};--r:${TILT[idx]}deg">
+    <div class="num">${pad(z.i)}</div>
+    <div class="z-text">
+      <span class="tag">${cat.name} · 片区 ${pad(z.i)}</span>
+      <h3>${esc(z.t)}</h3>
+      ${z.s?`<div class="sub">${esc(z.s)}</div>`:""}
+      <ul class="spots">${z.spots.map(([n,t])=>`<li data-q="${esc(n+t)}"><code>${n}</code>${esc(t)}</li>`).join("")}</ul>
+      <div class="route">${esc(z.route)}</div>
+      <div class="count">→ ${z.spots.length} 个点，一条线走完</div>
+    </div>
+    <figure class="z-img" data-i="${idx}">
+      <div class="card"><div class="tape"></div><img loading="lazy" src="img/zone${pad(z.i)}.jpg" alt="${esc(z.t)} 教程图"><span class="cap">${esc(z.s||z.t)}</span></div>
+      <span class="zoom">点击放大 ⤢</span>
+    </figure>
+  </article>`;
+}).join("");
+
+// extras
+document.getElementById("exGrid").innerHTML = DATA.ext.map(e => {
+  const m = e.t.match(/^(.*?)\s*[\(（](.*?)[\)）]\s*$/);
+  const cn = m?m[1]:e.t, en = m?m[2]:"";
+  return `<div class="ex" data-q="${esc(e.n+e.t+e.a+e.d)}">
+    <div class="n">${e.n}</div><h4>${esc(cn)}</h4>${en?`<div class="en">${esc(en)}</div>`:""}
+    <div class="where">${esc(e.a)}</div><div class="note">${esc(e.d)}</div></div>`;
+}).join("");
+
+// reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);} }),{threshold:.12});
+document.querySelectorAll(".zone").forEach(z=>io.observe(z));
+
+// filtering
+let cur = "all";
+function apply(){
+  const q = search.value.trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll(".zone").forEach(z => {
+    const catOk = cur==="all" || z.dataset.cat===cur;
+    let qOk = !q;
+    z.querySelectorAll(".spots li").forEach(li => {
+      const hit = q && li.dataset.q.toLowerCase().includes(q);
+      li.classList.toggle("hit", !!hit);
+      if(hit) qOk = true;
+    });
+    if(q && z.querySelector("h3").textContent.toLowerCase().includes(q)) qOk = true;
+    if(q && z.querySelector(".sub")?.textContent.toLowerCase().includes(q)) qOk = true;
+    const show = catOk && qOk && cur!=="ext";
+    z.classList.toggle("hide", !show);
+    if(show){ z.classList.add("in"); shown++; }
+  });
+  let exShown = 0;
+  document.querySelectorAll(".ex").forEach(e => {
+    const show = (cur==="all"||cur==="ext") && (!q || e.dataset.q.toLowerCase().includes(q));
+    e.classList.toggle("hide", !show); if(show) exShown++;
+  });
+  document.getElementById("extras").style.display = exShown ? "" : "none";
+  document.getElementById("empty").style.display = (shown||exShown) ? "none" : "block";
+}
+filters.addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if(!b) return;
+  filters.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on", c===b));
+  cur = b.dataset.k; apply();
+  const target = cur==="ext" ? document.getElementById("extras") : document.getElementById("zones");
+  window.scrollTo({top: target.getBoundingClientRect().top + scrollY - 70, behavior:"smooth"});
+});
+search.addEventListener("input", apply);
+
+// lightbox
+const lb = document.getElementById("lb"), lbImg = lb.querySelector("img"), lbT = lb.querySelector(".t");
+let li = 0, single = false;
+const navs = lb.querySelectorAll(".nav");
+const visibleIdx = () => [...document.querySelectorAll(".zone:not(.hide) .z-img")].map(f=>+f.dataset.i);
+function show(i){ li=i; single=false; navs.forEach(n=>n.style.display=""); const z=DATA.zones[i]; lbImg.src=`img/zone${pad(z.i)}.jpg`; lbT.textContent=`${pad(z.i)} · ${z.t}${z.s?" · "+z.s:""}`; lb.classList.add("open"); document.body.style.overflow="hidden"; }
+function close(){ lb.classList.remove("open"); document.body.style.overflow=""; }
+function step(d){ if(single) return; const v=visibleIdx(); const p=v.indexOf(li); show(v[(p+d+v.length)%v.length]); }
+zonesEl.addEventListener("click", e => { const f=e.target.closest(".z-img"); if(f) show(+f.dataset.i); });
+document.getElementById("exImg").addEventListener("click", () => { single=true; navs.forEach(n=>n.style.display="none"); lbImg.src="img/extras.jpg"; lbT.textContent="独立彩蛋 · 迪拜文化与休闲体验漫游指南"; lb.classList.add("open"); document.body.style.overflow="hidden"; });
+lb.querySelector(".x").onclick = close;
+lb.querySelector(".prev").onclick = e => {e.stopPropagation(); step(-1);};
+lb.querySelector(".next").onclick = e => {e.stopPropagation(); step(1);};
+lb.addEventListener("click", e => { if(e.target===lb) close(); });
+document.addEventListener("keydown", e => {
+  if(!lb.classList.contains("open")) return;
+  if(e.key==="Escape") close(); if(e.key==="ArrowLeft") step(-1); if(e.key==="ArrowRight") step(1);
+});
+</script>
+</body>
+</html>
